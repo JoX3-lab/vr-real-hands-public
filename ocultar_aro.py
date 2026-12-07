@@ -20,7 +20,7 @@ GX, GY = np.meshgrid(_xs, _ys)
 GR = np.hypot(GX, GY)
 
 
-def zona(diam_cm, ang, desde_cm=0.0, radios_cm=4.0, tubo_cm=3.0, margen_cm=0.3, suave_cm=2.5, suave_aro_cm=0.8):
+def zona(diam_cm, ang, desde_cm=0.0, radios_cm=4.0, tubo_cm=3.0, margen_cm=0.3, suave_cm=2.5, suave_aro_cm=0.8, dentro_cm=0.5):
     """Celdas a ocultar (bool NY x NX): por fuera del aro (desde 'margen' fuera del borde, por encima de 'desde' cm
     sobre el centro) y el hueco de dentro por encima de los radios ('radios' cm sobre el centro, girando con el
     volante; ang en radianes, + = antihorario visto por el piloto)."""
@@ -32,7 +32,7 @@ def zona(diam_cm, ang, desde_cm=0.0, radios_cm=4.0, tubo_cm=3.0, margen_cm=0.3, 
     fuera = np.clip((GR - Ro - margen_cm / 100.0) / sa_, 0, 1) * np.clip((GY - desde_cm / 100.0) / sv, 0, 1)
     ca, sa = np.cos(-ang), np.sin(-ang)            # al sistema del volante girado
     yr = sa * GX + ca * GY
-    hueco = (GR < Ri - 0.005) & (yr > radios_cm / 100.0)
+    hueco = (GR < Ri - dentro_cm / 100.0) & (yr > radios_cm / 100.0)   # dentro_cm: separacion del borde de dentro del aro
     return np.maximum(fuera, hueco.astype(np.float32)).astype(np.float32)
 
 

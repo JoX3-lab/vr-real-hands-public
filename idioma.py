@@ -194,4 +194,5 @@ EN = {
     "Ocultar desde (cm sobre el centro)": "Hide from (cm above centre)",
     "Hueco por encima de (cm)": "Hole above (cm)",
     "Borde sobre el aro (cm)": "Edge above the rim (cm)",
+    "Borde dentro del aro (cm)": "Edge inside the rim (cm)",
 }

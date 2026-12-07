@@ -130,6 +130,7 @@ DEFECTO = dict(
     ver_regla=False,         # prueba de escala: cuadricula de 10 cm sobre el aro (se apaga sola al arrancar)
     aro_desde=0.0,           # metodo "aro": ocultar por fuera del aro desde esta altura sobre su centro (cm)
     aro_radios=4.0,
+    aro_margen_dentro=0.5,   # metodo "aro": separacion del hueco de dentro respecto al borde interior del aro (cm; negativo = mas pegado)
     aro_margen=0.3,          # metodo "aro": donde empieza lo oculto respecto al borde del aro (cm; negativo = mas pegado)          # metodo "aro": el hueco de dentro se oculta por encima de esta altura sobre el centro (cm), gira con el volante
     fundido=True,            # fundido suave entre imagenes de la camara (60 envios por segundo en vez de 30)
     rellenar=True,           # lo que una camara no ve (borde de su campo de vision) se completa con la otra
@@ -1855,7 +1856,8 @@ class Panel:
         casilla(g, tr("Ocultar lo que se ve por encima del aro (y el hueco de arriba)"), "ocultar_fondo")
         deslizador(g, tr("Ocultar desde (cm sobre el centro)"), "aro_desde", -10, 15, 0.5)
         deslizador(g, tr("Hueco por encima de (cm)"), "aro_radios", 0, 12, 0.5)
-        deslizador(g, tr("Borde sobre el aro (cm)"), "aro_margen", -2.5, 2, 0.25)
+        deslizador(g, tr("Borde sobre el aro (cm)"), "aro_margen", -2.5, 4, 0.25)
+        deslizador(g, tr("Borde dentro del aro (cm)"), "aro_margen_dentro", -2.5, 4, 0.25)
         opciones(g, tr("Deteccion de manos"), "deteccion", (("normal", tr("Normal")), ("ligera", tr("Ligera (PC justo)"))), str)
         casilla(g, tr("Guardar capturas para analizar (diagnostico)"), "capturas_diag")
         g = seccion(2, tr("Volante 3D escaneado"))
@@ -2571,7 +2573,7 @@ class App:
         manos = self.m3d.manos(); vel = self.m3d.velocidades()
         diam = float(aj["vol_diam"])
         Z = oa.zona(diam, ang, float(aj.get("aro_desde", 0.0)), float(aj.get("aro_radios", 4.0)),
-                    margen_cm=float(aj.get("aro_margen", 0.3)))
+                    margen_cm=float(aj.get("aro_margen", 0.3)), dentro_cm=float(aj.get("aro_margen_dentro", 0.5)))
         ocul = cv2.GaussianBlur((Z * 255).astype(np.uint8), (0, 0), 0.8)   # dentro de la zona solo se ven las manos (detector)
         Wp = ancho_capa(aj["dist"]) * aj["escala"]; Hp = Wp * OH / OW
         self.manos_solas = None; self.r3d.cabeza = H_img
