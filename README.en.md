@@ -2,11 +2,13 @@
 
 *[Leer en español](README.md)*
 
-**⬇️ [Download the latest version (Windows, .zip)](https://github.com/JoX3-lab/vr-real-hands-alpha/releases/latest)**
+**⬇️ [Download the latest version (Windows, .zip)](https://github.com/JoX3-lab/vr-real-hands-public/releases/latest)**
 
 See your real hands and wheel inside VR while sim racing, using your headset's front cameras. Built for headsets with black-and-white tracking cameras — including older Windows Mixed Reality headsets (with the Oasis driver) — and any other headset whose cameras are available in SteamVR.
 
-**Status:** first public alpha. It works, but it is still in development and may have bugs.
+🎬 **[See it working (clip)](https://kick.com/jox3/clips/clip_01M970MY0M5E143N4V51PCEC7C)**
+
+**Status:** v2.0, the best version so far. Still in development: it may have bugs.
 
 The app is available in **English and Spanish** (it follows your Windows language; you can change it in *Advanced > Idioma / Language*, applied on restart).
 
@@ -48,7 +50,7 @@ Everything is logged to `diagnostico.txt` in the same folder; it helps to troubl
 
 ## Development
 
-Python 3.11 with `numpy<2`, `mediapipe==0.10.14`, `opencv-contrib-python`, `openvr`, `scipy`, `glfw`, `PyOpenGL` (and `pyinstaller` to package with `EMPAQUETAR.bat`). Interface texts live in `idioma.py`.
+Python 3.11 with `numpy<2`, `mediapipe==0.10.14`, `opencv-contrib-python`, `openvr`, `glfw`, `PyOpenGL` (and `pyinstaller` to package with `EMPAQUETAR.bat`). Interface texts live in `idioma.py`.
 
 ## Live streams
 

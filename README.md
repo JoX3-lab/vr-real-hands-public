@@ -2,13 +2,15 @@
 
 *[Read in English](README.en.md)*
 
-**⬇️ [Descargar la última versión (Windows, .zip)](https://github.com/JoX3-lab/vr-real-hands-alpha/releases/latest)**
+**⬇️ [Descargar la última versión (Windows, .zip)](https://github.com/JoX3-lab/vr-real-hands-public/releases/latest)**
 
 Ve tus manos y tu volante reales dentro de la realidad virtual en simuladores de carreras, usando las cámaras frontales de tu visor Funciona con visores con cámaras en blanco y negro, incluidos los Windows Mixed Reality antiguos (con el driver Oasis), y con cualquier otro cuyas cámaras se vean en SteamVR.
 
 La app está en **español e inglés** (sigue el idioma de Windows; se cambia en *Avanzado > Idioma / Language* y se aplica al reabrir).
 
-**Estado:** primera alfa pública. Funciona, pero sigue en desarrollo: puede tener fallos.
+🎬 **[Míralo funcionando (clip)](https://kick.com/jox3/clips/clip_01M970MY0M5E143N4V51PCEC7C)**
+
+**Estado:** v2.0, la mejor versión hasta ahora. Sigue en desarrollo: puede tener fallos.
 
 ## Qué hace
 
@@ -31,7 +33,7 @@ Más detalles y avisos de seguridad en [LEEME.txt](LEEME.txt). Si algo falla, el
 
 ## Desarrollo
 
-- Python 3.11 con: `numpy<2`, `mediapipe==0.10.14`, `opencv-contrib-python`, `openvr`, `scipy`, `glfw`, `PyOpenGL` (y `pyinstaller` para empaquetar).
+- Python 3.11 con: `numpy<2`, `mediapipe==0.10.14`, `opencv-contrib-python`, `openvr`, `glfw`, `PyOpenGL` (y `pyinstaller` para empaquetar).
 - Ejecutar desde el código: `ABRIR_VR_REAL_HANDS.bat` (usa `..\venv`).
 - Empaquetar: `EMPAQUETAR.bat` → `dist\VRRealHands\VRRealHands.exe`.
 
