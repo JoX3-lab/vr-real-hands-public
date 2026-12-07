@@ -1,0 +1,27 @@
+# Datos de cada PC (no se suben)
+ajustes.json
+diagnostico.txt
+diagnostico_anterior.txt
+fondo_puntos.npz
+calibracion_estereo.json
+capturas_diagnostico/
+
+# Modelos 3D (de cada usuario; no se distribuyen)
+*.glb
+*.gltf
+*.obj
+
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# Empaquetado (se genera con EMPAQUETAR.bat)
+build/
+dist/
+*.zip
+ajustes_antes_*.json
+fondo_pintado.npz
+
+# Notas privadas de desarrollo (no se publican)
+CONTEXTO.md

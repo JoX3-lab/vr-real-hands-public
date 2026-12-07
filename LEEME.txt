@@ -1,0 +1,42 @@
+VR REAL HANDS (alfa) - Tus manos y tu volante reales dentro del simulador
+==========================================================================
+
+QUE ES
+  Una capa de SteamVR que muestra, dentro de las gafas, la imagen de las camaras frontales del visor,
+  fija en el cockpit, para ver tus manos y tu volante reales. Pensado para visores con camaras en blanco
+  y negro (Windows Mixed Reality con el driver Oasis, y otros cuyas camaras se vean en SteamVR).
+
+REQUISITOS
+  - Windows 10 u 11 de 64 bits.
+  - SteamVR, con la camara del visor activada (SteamVR > Ajustes > Camara).
+  - Una tarjeta grafica compatible con Direct3D 11.
+  - Ningun otro programa usando las camaras a la vez (por ejemplo, Rectus: cerrarlo antes).
+
+COMO SE USA
+  1. Abre SteamVR (con las gafas conectadas).
+  2. Abre VRRealHands.exe. Se abre una ventana de controles en el monitor.
+  3. Ponte las gafas, mira al volante y pulsa "FIJAR IMAGEN AQUI" (o asigna un boton de tu volante:
+     lo mejor es el mismo que centra la vista en el juego).
+  4. Abre el simulador.
+  Todo queda anotado en diagnostico.txt (en la misma carpeta). Si algo falla, ese archivo ayuda a resolverlo.
+
+LOS DOS MODOS
+  - CAMARA CON RECORTE: se ve la imagen dentro de una zona (elipse, rectangulo o dibujada a mano).
+  - CAMARAS Y VOLANTE: solo tus manos, antebrazos y el volante. Calibra antes el volante con las gafas
+    ("Calibrar con las gafas": apoya la muesca de la nariz de las gafas en el aro arriba, a la izquierda
+    y a la derecha; un pitido por punto, dos al terminar).
+
+AVISOS IMPORTANTES
+  - SEGURIDAD: si la tarjeta grafica se cuelga, la base del volante puede quedarse bloqueada con fuerza.
+    En las primeras pruebas, base apagada o las manos fuera del volante.
+  - OVERCLOCK: un overclock inestable de la grafica provoca cuelgues (la imagen de las gafas se congela)
+    al usar las camaras del visor. Si te pasa, quita el overclock.
+  - Es una version alfa: puede tener fallos. No modifica nada del juego, de SteamVR ni del volante:
+    solo lee las camaras y los botones.
+
+ARCHIVOS QUE CREA EN ESTA CARPETA
+  ajustes.json (tus ajustes), diagnostico.txt (registro) y calibracion_estereo.json
+  (calibracion de las camaras). Puedes borrarlos para empezar de cero.
+
+--------------------------------------------------------------------------
+ENGLISH: see README.en.md (the app itself is also available in English).
