@@ -1198,8 +1198,8 @@ class CamaraD3D(prueba.Camara):
 
     def pose_en(self, t):
         """Posicion de la cabeza (4x4) en el instante t, del historial (la muestra mas cercana). None si no hay."""
-        ps = self.poses
-        if not ps:
+        ps = list(self.poses)        # copia de una vez: el hilo de las poses anade muestras mientras tanto (antes se
+        if not ps:                   # cerraba la app con "deque mutated during iteration" tras un rato)
             return None
         if t <= ps[0][0] or t >= ps[-1][0]:
             return ps[0][1] if t <= ps[0][0] else ps[-1][1]
